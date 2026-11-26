@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calabar Roast | Interactive Coffee Menu (concept project)</title>
+<meta name="description" content="An interactive coffee shop menu with categories, search and a WhatsApp order basket. A concept project by Ajigo Fortune Odey.">
+<meta name="theme-color" content="#1b120d">
+<meta property="og:title" content="Calabar Roast | Interactive Coffee Menu">
+<meta property="og:description" content="Browse the menu, build an order and send it on WhatsApp. A concept project by Ajigo Fortune Odey.">
+<meta property="og:image" content="https://ajigofortune.github.io/coffee-menu/latte.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem("cm.theme");if(!t){var h=new Date().getHours();t=(h>=6&&h<18)?"light":"dark"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<link rel="stylesheet" href="coffee.css">
+</head>
+<body>
+
+<div id="splash" aria-hidden="true">
+  <div class="cup"><i class="steam s1"></i><i class="steam s2"></i><i class="steam s3"></i><div class="mug"></div></div>
+  <p>Calabar Roast</p>
+</div>
+
+<header class="bar">
+  <a class="logo" href="#top">Calabar <span>Roast</span></a>
+  <div class="bar-right">
+    <button class="icon" id="themeBtn" aria-label="Switch light or dark mode">&#9680;</button>
+    <button class="cart-btn" id="cartBtn" aria-label="Open your order">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="badge" id="badge">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-img"><img src="latte.jpg" alt="Four cups of latte art seen from above on a round wooden stool" width="960" height="960"></div>
+  <div class="hero-text">
+    <p class="eyebrow">Concept coffee house</p>
+    <h1>Slow mornings.<br><em>Strong coffee.</em></h1>
+    <p class="lead">Pick your favourites, build your order and send it straight to WhatsApp.</p>
+    <a class="cta" href="#menu">See the menu</a>
+  </div>
+</section>
+
+<main id="menu">
+  <div class="wrap">
+    <h2 class="sec-title">Our menu</h2>
+    <div class="search"><input id="q" type="search" placeholder="Search the menu, e.g. latte" aria-label="Search the menu"></div>
+    <div class="tabs" id="tabs" role="tablist">
+      <button class="tab on" data-c="hot">Hot coffee</button>
+      <button class="tab" data-c="cold">Cold coffee</button>
+      <button class="tab" data-c="food">Bites</button>
+      <button class="tab" data-c="all">All</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="none" id="none" hidden>Nothing matches your search. Try another word.</p>
+  </div>
+</main>
+
+<footer>
+  <p>Calabar Roast is a <strong>concept project</strong> and not a real cafe. Built by Ajigo Fortune Odey to practise web development.</p>
+  <p class="small">Photo from Unsplash. <a href="https://ajigofortune.github.io/projects.html">Back to my portfolio</a></p>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your order" hidden>
+  <div class="grab"></div>
+  <div class="d-head"><h2>Your order</h2><button class="icon x" id="closeCart" aria-label="Close">&times;</button></div>
+  <div id="lines" class="lines"></div>
+  <p class="empty" id="emptyCart">Your basket is empty. Add something tasty from the menu.</p>
+  <div id="checkout" hidden>
+    <div class="total"><span>Total</span><b id="total">&#8358;0</b></div>
+    <label for="cname">Your name</label>
+    <input id="cname" type="text" placeholder="e.g. Chioma">
+    <label for="cnote">Note (optional)</label>
+    <input id="cnote" type="text" placeholder="e.g. less sugar, pick up at 4pm">
+    <button class="wa" id="wa">Send order on WhatsApp</button>
+    <button class="clear" id="clear">Clear basket</button>
+    <p class="demo">Demo: this sends the order to the builder's WhatsApp.</p>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<script src="coffee.js"></script>
+</body>
+</html>
